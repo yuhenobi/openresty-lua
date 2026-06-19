@@ -1,0 +1,59 @@
+{
+  "HTTP server with Lua content": {
+    "prefix": "or-server",
+    "body": [
+      "server {",
+      "\tlisten ${1:8080};",
+      "\tserver_name ${2:localhost};",
+      "",
+      "\tlocation ${3:/} {",
+      "\t\tdefault_type application/json;",
+      "\t\tcontent_by_lua_block {",
+      "\t\t\tngx.say('{\"ok\":true}')",
+      "\t\t}",
+      "\t}",
+      "}"
+    ],
+    "description": "Minimal OpenResty server block with content_by_lua_block."
+  },
+  "Lua shared dict": {
+    "prefix": "lua-shared-dict",
+    "body": [
+      "lua_shared_dict ${1:cache} ${2:10m};"
+    ],
+    "description": "Declare an OpenResty shared dictionary."
+  },
+  "Lua package path": {
+    "prefix": "lua-package-path",
+    "body": [
+      "lua_package_path \"${1:$workspace}/?.lua;;\";"
+    ],
+    "description": "Configure lua_package_path while preserving default paths."
+  },
+  "Access phase Lua block": {
+    "prefix": "access-by-lua-block",
+    "body": [
+      "access_by_lua_block {",
+      "\t${1:-- access phase logic}",
+      "}"
+    ],
+    "description": "OpenResty access phase Lua block."
+  },
+  "Rewrite phase inline Lua": {
+    "prefix": "rewrite-by-lua",
+    "body": [
+      "rewrite_by_lua '${1:ngx.var.target = ngx.var.uri}';"
+    ],
+    "description": "OpenResty rewrite phase inline Lua string."
+  },
+  "Upstream block": {
+    "prefix": "upstream",
+    "body": [
+      "upstream ${1:backend} {",
+      "\tserver ${2:127.0.0.1:9000};",
+      "\tkeepalive ${3:32};",
+      "}"
+    ],
+    "description": "Nginx upstream block."
+  }
+}

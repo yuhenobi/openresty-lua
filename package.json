@@ -1,0 +1,100 @@
+{
+  "name": "openresty-lua",
+  "displayName": "OpenResty Lua",
+  "description": "Declarative syntax highlighting for OpenResty and Nginx configuration files with embedded Lua blocks and strings.",
+  "icon": "images/icon.png",
+  "publisher": "yuhenobi",
+  "license": "MIT",
+  "version": "1.0.0",
+  "author": "Yuhenobi",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yuhenobi/openresty-lua"
+  },
+  "bugs": {
+    "url": "https://github.com/yuhenobi/openresty-lua/issues"
+  },
+  "homepage": "https://github.com/yuhenobi/openresty-lua",
+  "files": [
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE*",
+    "images/*",
+    "language-configuration.json",
+    "lua-language-configuration.json",
+    "syntaxes/*",
+    "snippets/*",
+    "examples/*"
+  ],
+  "engines": {
+    "vscode": "^1.84.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+		"openresty",
+		"nginx",
+		"lua"
+	],
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "openresty",
+        "aliases": [
+          "OpenResty"
+        ],
+        "extensions": [
+          ".conf"
+        ],
+        "filenamePatterns": [
+          "conf.d/*.conf",
+          "sites-available/*",
+          "sites-enabled/*"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "openresty-lua",
+        "aliases": [
+          "OpenResty Lua"
+        ],
+        "configuration": "./lua-language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "openresty",
+        "scopeName": "source.openresty",
+        "path": "./syntaxes/openresty.tmLanguage.json",
+        "embeddedLanguages": {
+          "source.lua.embedded.openresty": "openresty-lua"
+        }
+      }
+    ],
+    "configurationDefaults": {
+      "[conf]": {
+        "editor.insertSpaces": true,
+        "editor.tabSize": 2,
+        "editor.autoIndent": "advanced"
+      }
+    },
+    "snippets": [
+      {
+        "language": "openresty",
+        "path": "./snippets/openresty.json"
+      }
+    ]
+  },
+  "scripts": {
+    "package": "pnpm vsce package --no-dependencies",
+    "publish": "pnpm vsce publish --no-dependencies"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^2.15.0"
+  }
+}

@@ -1,0 +1,277 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "OpenResty",
+  "scopeName": "source.openresty",
+  "fileTypes": [
+    "openresty",
+    "openresty.conf",
+    "nginx.conf"
+  ],
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#lua-block-directives"
+    },
+    {
+      "include": "#lua-single-quoted-directives"
+    },
+    {
+      "include": "#lua-double-quoted-directives"
+    },
+    {
+      "include": "#nginx-block-keywords"
+    },
+    {
+      "include": "#openresty-directives"
+    },
+    {
+      "include": "#nginx-directives"
+    },
+    {
+      "include": "#variables"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.number-sign.nginx.openresty",
+          "match": "#.*$"
+        }
+      ]
+    },
+    "lua-comment": {
+      "patterns": [
+        {
+          "name": "comment.block.lua.openresty",
+          "begin": "--\\[\\[",
+          "end": "\\]\\]"
+        },
+        {
+          "name": "comment.line.double-dash.lua.openresty",
+          "match": "--.*$"
+        }
+      ]
+    },
+    "lua-escape": {
+      "patterns": [
+        {
+          "name": "constant.character.escape.lua.openresty",
+          "match": "\\\\(?:[abfnrtvz\\\\\"']|\\d{1,3}|x[0-9A-Fa-f]{2}|z\\s*)"
+        }
+      ]
+    },
+    "lua-block-directives": {
+      "patterns": [
+        {
+          "name": "meta.directive.lua-block.openresty",
+          "begin": "^\\s*((?:set|rewrite|access|content|header_filter|body_filter|log|balancer|init|init_worker|exit_worker|ssl_certificate|ssl_client_hello|ssl_session_fetch|ssl_session_store|preread)_by_lua_block)\\b\\s*(\\{)",
+          "beginCaptures": {
+            "1": {
+              "name": "support.function.directive.lua.openresty"
+            },
+            "2": {
+              "name": "punctuation.section.block.begin.lua.embedded.openresty"
+            }
+          },
+          "end": "^\\s*(\\})\\s*;?",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.section.block.end.lua.embedded.openresty"
+            }
+          },
+          "contentName": "source.lua.embedded.openresty",
+          "patterns": [
+            {
+              "include": "#lua-comment"
+            },
+            {
+              "include": "#lua-escape"
+            },
+            {
+              "include": "source.lua"
+            }
+          ]
+        }
+      ]
+    },
+    "lua-single-quoted-directives": {
+      "patterns": [
+        {
+          "name": "meta.directive.lua-string.single.openresty",
+          "begin": "^\\s*((?:set|rewrite|access|content|header_filter|body_filter|log|balancer|init|init_worker|exit_worker|ssl_certificate|ssl_client_hello|ssl_session_fetch|ssl_session_store|preread)_by_lua)\\b\\s*(')",
+          "beginCaptures": {
+            "1": {
+              "name": "support.function.directive.lua.openresty"
+            },
+            "2": {
+              "name": "punctuation.definition.string.begin.lua.embedded.openresty"
+            }
+          },
+          "end": "(?<!\\\\)(')\\s*;?",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.string.end.lua.embedded.openresty"
+            }
+          },
+          "contentName": "source.lua.embedded.openresty",
+          "patterns": [
+            {
+              "include": "#lua-comment"
+            },
+            {
+              "include": "#lua-escape"
+            },
+            {
+              "include": "source.lua"
+            }
+          ]
+        }
+      ]
+    },
+    "lua-double-quoted-directives": {
+      "patterns": [
+        {
+          "name": "meta.directive.lua-string.double.openresty",
+          "begin": "^\\s*((?:set|rewrite|access|content|header_filter|body_filter|log|balancer|init|init_worker|exit_worker|ssl_certificate|ssl_client_hello|ssl_session_fetch|ssl_session_store|preread)_by_lua)\\b\\s*(\")",
+          "beginCaptures": {
+            "1": {
+              "name": "support.function.directive.lua.openresty"
+            },
+            "2": {
+              "name": "punctuation.definition.string.begin.lua.embedded.openresty"
+            }
+          },
+          "end": "(?<!\\\\)(\")\\s*;?",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.string.end.lua.embedded.openresty"
+            }
+          },
+          "contentName": "source.lua.embedded.openresty",
+          "patterns": [
+            {
+              "include": "#lua-comment"
+            },
+            {
+              "include": "#lua-escape"
+            },
+            {
+              "include": "source.lua"
+            }
+          ]
+        }
+      ]
+    },
+    "nginx-block-keywords": {
+      "patterns": [
+        {
+          "name": "storage.type.block.nginx.openresty",
+          "match": "^\\s*(events|http|server|location|upstream|stream|mail|if|limit_except|map|geo|types|split_clients|charset_map|match)\\b"
+        }
+      ]
+    },
+    "openresty-directives": {
+      "patterns": [
+        {
+          "name": "support.function.directive.openresty",
+          "match": "^\\s*(lua_(?:allocator|capture_error_log|check_client_abort|code_cache|cjson_decode_array_mt|cjson_encode_empty_table_as_object|cjson_encode_number_precision|cjson_encoder_keep_buffer|client_body_buffer_size|client_body_timeout|client_max_body_size|load_resty_core|max_pending_timers|max_running_timers|need_request_body|package_cpath|package_path|regex_cache_max_entries|regex_match_limit|resty_core|sa_restart|shared_dict|socket_buffer_size|socket_connect_timeout|socket_keepalive_timeout|socket_log_errors|socket_pool_size|socket_read_timeout|socket_send_lowat|socket_send_timeout|ssl_conf_command|ssl_protocols|ssl_trusted_certificate|transform_underscores_in_response_headers|use_default_type|worker_thread_vm_pool_size)|(?:set|rewrite|access|content|header_filter|body_filter|log|balancer|init|init_worker|exit_worker|ssl_certificate|ssl_client_hello|ssl_session_fetch|ssl_session_store|preread)_by_lua_file)\\b"
+        }
+      ]
+    },
+    "nginx-directives": {
+      "patterns": [
+        {
+          "name": "support.function.directive.nginx",
+          "match": "^\\s*([A-Za-z_][A-Za-z0-9_]*)\\b"
+        }
+      ]
+    },
+    "variables": {
+      "patterns": [
+        {
+          "name": "variable.other.nginx.openresty",
+          "match": "\\$\\{[A-Za-z_][A-Za-z0-9_]*\\}|\\$[A-Za-z_][A-Za-z0-9_]*|\\$[0-9]+"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.nginx.openresty",
+          "match": "\\b(?:on|off|true|false)\\b"
+        },
+        {
+          "name": "keyword.operator.comparison.nginx.openresty",
+          "match": "(?:=|!=|~\\*|~|!~\\*|!~)"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.nginx.openresty",
+          "match": "\\b(?:0x[0-9A-Fa-f]+|\\d+(?:\\.\\d+)?)(?:ms|s|m|h|d|w|k|K|m|M|g|G)?\\b"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.nginx.openresty",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.nginx.openresty",
+              "match": "\\\\."
+            },
+            {
+              "include": "#variables"
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.nginx.openresty",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.nginx.openresty",
+              "match": "\\\\."
+            },
+            {
+              "include": "#variables"
+            }
+          ]
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.terminator.statement.nginx.openresty",
+          "match": ";"
+        },
+        {
+          "name": "punctuation.section.block.nginx.openresty",
+          "match": "[{}]"
+        }
+      ]
+    }
+  }
+}
